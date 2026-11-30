@@ -13,30 +13,6 @@
    "cert": "fa809742b02315076baa4f87d53e6eb3dfa1dbc57f7c3062e70830292a509e33"
   },
   {
-   "id": "com.garrebha.tracker",
-   "name": "متتبع جربها",
-   "desc": "متتبع جربها",
-   "notes": "",
-   "versionCode": 4,
-   "versionName": "4.0",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.garrebha.tracker-v4.apk",
-   "sha256": "5466f94060735f621b6bb1c4506e2a674f72c9eb98ff694086272e3d249bc1c9",
-   "size": 87058,
-   "cert": "30535dfca4244f9602c03ffa3744c615bf740c58141f98007eeb3abdd0a6c1eb"
-  },
-  {
-   "id": "com.mohamed.ricohprint",
-   "name": "طباعة ريكو",
-   "desc": "طباعة على طابعة ريكو",
-   "notes": "",
-   "versionCode": 3,
-   "versionName": "3.0",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.ricohprint-v3.apk",
-   "sha256": "c93d3051b82d122709ded5ea5de6718b7b8191eeaa71ac470eae4c72efc3ec5a",
-   "size": 140392,
-   "cert": "c3726f9d28fa53289e97c772ae444f9493d711c9f64d872810c960dc1a11ca8f"
-  },
-  {
    "id": "com.mohamed.store",
    "name": "متجر التطبيقات",
    "desc": "المتجر نفسه، بيتحدث من هنا",
@@ -47,18 +23,6 @@
    "sha256": "b24e280d2e7a9dcc8345c3fdbca0d550b1cb74b291437658f439798ae0b0ef84",
    "size": 58163,
    "cert": "3d677795bc1726a367b37b8473df5ba1da2ec0394d5c9d0f6ecc41c17d8aabb1"
-  },
-  {
-   "id": "com.garrebha.music",
-   "name": "مشغل الموسيقى",
-   "desc": "مشغل موسيقى بيشغّل الصوتيات اللي مميّزها بنجمة، بتصميم شبه ملفات جوجل، ألوان كتير، وبلاي ليست خاصة بيك",
-   "notes": "v5.1: تصميم مطابق لملفات جوجل (صفوف مسطحة على خلفية سوداء، مجلدات فوق، شاشة أقسام)، أرقام عربية، سرعة تشغيل، معلومات الملف، الفتح باستخدام",
-   "versionCode": 6,
-   "versionName": "5.1",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.garrebha.music-v6.apk",
-   "sha256": "cec6ff69eef2ae5c62f0ff7b23248ddd56e09022ed677357959df9264d26e6b7",
-   "size": 54075,
-   "cert": "730490a691c1645f1d70aa32588533ace89c0d34b84278064cc18769c54011f6"
   }
  ]
 }
