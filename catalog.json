@@ -28,11 +28,11 @@
    "id": "com.samer.routerctl",
    "name": "الراوتر",
    "desc": "تحكم في الراوتر",
-   "notes": "v0.7",
-   "versionCode": 7,
-   "versionName": "0.7",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.samer.routerctl-v7.apk",
-   "sha256": "ff7f52b11d974fe1ca7a6976001d38eab0fb9c325b9346168a06486a4f3c4a38",
+   "notes": "v0.8",
+   "versionCode": 8,
+   "versionName": "0.8",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.samer.routerctl-v8.apk",
+   "sha256": "166e7ba2af3bc111820ad977fbe5e56336f0738a607cc04674b8997227137c30",
    "size": 41446,
    "cert": "7523b0a652ad133dff2a0f04c19a94f471a01f5396e1dc6f6a77854163126c37"
   }
