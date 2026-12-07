@@ -35,6 +35,18 @@
    "sha256": "74dc34e5381b106ebe8c0853517d188bff9575a7f66ee25c583557b5078745c5",
    "size": 74214,
    "cert": "7523b0a652ad133dff2a0f04c19a94f471a01f5396e1dc6f6a77854163126c37"
+  },
+  {
+   "id": "com.mohamed.pdf",
+   "name": "قارئ PDF",
+   "desc": "افتح أي PDF، اكتب وظلل وعلّق، واحفظ نسخة جديدة",
+   "notes": "أول نسخة: فتح أي PDF، تقليب وتكبير، قلم وتظليل ونص وممحاة، تراجع وإعادة، وحفظ نسخة معدلة",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.pdf-v1.apk",
+   "sha256": "fd20b2d1cafd6e27e261276cb861dbcb2309f37fcc78dfe09e23af5cb1afde29",
+   "size": 2336385,
+   "cert": "76dbcbdb68f3285f06711abcdecec0e20a5ab50366f023716ba0ab4e83abd54e"
   }
  ]
 }
