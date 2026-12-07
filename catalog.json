@@ -16,12 +16,12 @@
    "id": "com.mohamed.store",
    "name": "متجر التطبيقات",
    "desc": "المتجر نفسه، بيتحدث من هنا",
-   "notes": "v1.2: تصميم جديد للمتجر",
-   "versionCode": 3,
-   "versionName": "1.2",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.store-v3.apk",
-   "sha256": "bc31d08735ed9f6c5497fe3d7c3f03e97e103baa8f66144c8b6df6bd6726533b",
-   "size": 62259,
+   "notes": "تثبيت توقيع مشغل الموسيقى",
+   "versionCode": 2,
+   "versionName": "1.1",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.store-v2.apk",
+   "sha256": "b24e280d2e7a9dcc8345c3fdbca0d550b1cb74b291437658f439798ae0b0ef84",
+   "size": 58163,
    "cert": "3d677795bc1726a367b37b8473df5ba1da2ec0394d5c9d0f6ecc41c17d8aabb1"
   },
   {
