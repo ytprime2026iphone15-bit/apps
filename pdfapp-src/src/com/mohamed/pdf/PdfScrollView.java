@@ -59,6 +59,7 @@ public class PdfScrollView extends View {
 
     private android.util.LruCache<Integer, Bitmap> bitmaps;
     private final Set<Integer> requested = new HashSet<>();
+    private int pendingScroll = -1;
 
     private final OverScroller scroller;
     private VelocityTracker tracker;
@@ -160,6 +161,12 @@ public class PdfScrollView extends View {
         super.onSizeChanged(w, h, oldw, oldh);
         layoutPages();
         clampScroll();
+        if (pendingScroll >= 0 && pageTop.length > 0) {
+            int p = Math.max(0, Math.min(pageTop.length - 1, pendingScroll));
+            pendingScroll = -1;
+            scrollY = pageTop[p] - margin;
+            clampScroll();
+        }
         requestVisible();
     }
 
@@ -173,8 +180,14 @@ public class PdfScrollView extends View {
     }
 
     public void scrollToPage(int page) {
-        if (session == null || pageTop.length == 0) return;
+        if (session == null) return;
+        if (pageTop.length == 0 || getWidth() == 0) {
+            // not measured yet: remember the page and land on it once we are
+            pendingScroll = page;
+            return;
+        }
         int p = Math.max(0, Math.min(pageTop.length - 1, page));
+        pendingScroll = -1;
         scrollY = pageTop[p] - margin;
         clampScroll();
         requestVisible();

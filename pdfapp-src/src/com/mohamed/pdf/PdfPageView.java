@@ -6,6 +6,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.AttributeSet;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
@@ -76,7 +78,23 @@ public class PdfPageView extends View {
     private float downX, downY, lastX, lastY;
     private boolean moved = false;
     private float totalDx = 0f;
-    private long lastRenderRequest = 0L;
+    private int pendingPage = -1;
+    private float pendingScale = 0f;
+    private int retries = 0;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+
+    /** If the page on screen never arrives, ask again instead of leaving a blank sheet. */
+    private final Runnable watchdog = new Runnable() {
+        @Override
+        public void run() {
+            if (session == null) return;
+            if (bitmap != null && bitmapPage == page) return;
+            if (retries >= 2) return;
+            retries++;
+            pendingPage = -1;
+            requestRender();
+        }
+    };
 
     private final Runnable renderNow = new Runnable() {
         @Override
@@ -157,6 +175,9 @@ public class PdfPageView extends View {
         bitmap = null;
         bitmapPage = -1;
         bitmapScale = 0f;
+        pendingPage = -1;
+        retries = 0;
+        ui.removeCallbacks(watchdog);
         invalidate();
         scheduleRender(0);
     }
@@ -172,11 +193,20 @@ public class PdfPageView extends View {
     public void setPage(int p) {
         if (session == null) return;
         int np = Math.max(0, Math.min(session.pageCount - 1, p));
-        if (np == page && bitmap != null) return;
+        if (np == page && bitmap != null && bitmapPage == np) return;
+        if (np != page) {
+            // never keep drawing the page we just left: an empty sheet that fills in reads
+            // as a turn, the old sheet stretched to the new page size does not
+            bitmap = null;
+            bitmapPage = -1;
+            bitmapScale = 0f;
+            zoom = 1f;
+            panX = 0;
+            panY = 0;
+        }
         page = np;
-        zoom = 1f;
-        panX = 0;
-        panY = 0;
+        pendingPage = -1;
+        retries = 0;
         pageLoading = true;
         invalidate();
         scheduleRender(0);
@@ -227,16 +257,26 @@ public class PdfPageView extends View {
     public void setBitmap(int p, float scale, Bitmap b) {
         if (p != page) return;
         if (b == null) {
+            // this page could not be drawn: show an empty sheet, never the previous page
+            if (bitmapPage != p) {
+                bitmap = null;
+                bitmapScale = 0f;
+            }
             pageLoading = false;
             invalidate();
             return;
         }
-        if (bitmap == null || scale >= bitmapScale || bitmapPage != p) {
+        if (bitmapPage != p || bitmap == null || scale > bitmapScale + 0.001f) {
             bitmap = b;
             bitmapPage = p;
             bitmapScale = scale;
-            pageLoading = false;
             invalidate();
+        }
+        pageLoading = false;
+        retries = 0;
+        if (scale >= pendingScale * 0.92f) {
+            pendingPage = -1;
+            ui.removeCallbacks(watchdog);
         }
     }
 
@@ -293,8 +333,6 @@ public class PdfPageView extends View {
 
     private void requestRender() {
         if (listener == null || session == null || getWidth() == 0 || getHeight() == 0) return;
-        long now = System.currentTimeMillis();
-        if (now - lastRenderRequest < 60) return;
         float pw = session.width(page);
         float ph = session.height(page);
         float fit = Math.min(getWidth() / pw, getHeight() / ph);
@@ -302,10 +340,15 @@ public class PdfPageView extends View {
         float target = Math.min(fit * zoom * 1.4f, Math.max(density * 2.5f, fit * 1.6f));
         float longestPt = Math.max(pw, ph);
         target = Math.min(target, 2400f / longestPt);
-        if (bitmap == null || bitmapPage != page || bitmapScale < target * 0.92f) {
-            lastRenderRequest = now;
-            listener.onRequestRender(page, target);
-        }
+        if (bitmap != null && bitmapPage == page && bitmapScale >= target * 0.92f) return;
+        // already asked for this page at this size: wait for it instead of piling up
+        // renders, but never drop the request without a way to ask again
+        if (pendingPage == page && Math.abs(pendingScale - target) < target * 0.05f) return;
+        pendingPage = page;
+        pendingScale = target;
+        listener.onRequestRender(page, target);
+        ui.removeCallbacks(watchdog);
+        ui.postDelayed(watchdog, 1400);
     }
 
     @Override

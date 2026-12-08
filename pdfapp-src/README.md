@@ -3,8 +3,14 @@
 Android PDF viewer/annotator with a camera document scanner. Pure framework code
 (no AndroidX, no Gradle): a plain `javac` + `aapt2` + `d8` + `apksigner` build.
 
-Package `com.mohamed.pdf`. Current published build: **versionCode 5, versionName 1.4**
-(sha256 `490a2dc9dd0a7a20…`, signing cert `76dbcbdb68f3…`).
+Package `com.mohamed.pdf`. Current published build: **versionCode 6, versionName 1.5**
+(sha256 `8e882f2929863611…`, signing cert `76dbcbdb68f3…`).
+
+v1.5 is a page-turn hardening release with no visual change: a turned page never keeps
+drawing the previous page's bitmap, every page is drawn twice (a ~1000 px copy in a few
+dozen ms, then the sharp copy), a dropped render is retried instead of leaving a blank
+sheet, neighbours are prefetched on a second render thread, and the prev/next buttons
+follow the visible page in scroll mode.
 
 ## Layout
 

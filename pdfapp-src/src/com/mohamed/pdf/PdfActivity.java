@@ -67,6 +67,8 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
     private boolean dirty = false;
     private boolean finishAfterSave = false;
     private int mode = PdfPageView.MODE_VIEW;
+    /** The page the reader is on, in whichever mode is showing. Single source of truth. */
+    private int currentPage = 0;
     private int color = COLORS[0];
     private float penWidth = WIDTHS[1];
 
@@ -141,13 +143,13 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         findViewById(R.id.navPrev).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                goTo(pageView.getPage() - 1);
+                goTo(currentPage - 1);
             }
         });
         findViewById(R.id.navNext).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                goTo(pageView.getPage() + 1);
+                goTo(currentPage + 1);
             }
         });
         for (int i = 0; i < TOOL_IDS.length; i++) {
@@ -223,6 +225,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
 
     private void onReady(PdfSession s) {
         session = s;
+        currentPage = 0;
         pageView.setSession(s);
         scrollView.setSession(s);
         scrollView.setAnnotations(anns);
@@ -243,8 +246,13 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         scrollView.setColor(color);
         scrollView.setPenWidth(penWidth);
         if (session != null) {
-            if (on) scrollView.scrollToPage(pageView.getPage());
-            else pageView.setPage(scrollView.getVisiblePage());
+            if (on) {
+                scrollView.scrollToPage(currentPage);
+            } else {
+                currentPage = scrollView.getVisiblePage();
+                pageView.setPage(currentPage);
+                pageView.setAnnotations(list(currentPage));
+            }
         }
         View toggle = findViewById(R.id.viewToggle);
         if (toggle instanceof ImageView) {
@@ -308,6 +316,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
 
     @Override
     public void onVisiblePage(int page) {
+        currentPage = page;
         updateChip();
     }
 
@@ -511,7 +520,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
 
     @Override
     public void onSwipe(int dir) {
-        goTo(pageView.getPage() + dir);
+        goTo(currentPage + dir);
     }
 
     @Override
@@ -521,23 +530,25 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
     private void goTo(int target) {
         if (session == null) return;
         int np = Math.max(0, Math.min(session.pageCount - 1, target));
+        currentPage = np;
         if (scrollMode) {
             scrollView.scrollToPage(np);
             updateChip();
             return;
         }
         int from = pageView.getPage();
-        if (np == from) return;
-        pageView.setPage(np);
-        pageView.setAnnotations(list(np));
-        pageView.animatePage(np > from ? 1 : -1);
+        if (np != from) {
+            pageView.setPage(np);
+            pageView.setAnnotations(list(np));
+            pageView.animatePage(np > from ? 1 : -1);
+        }
         updateChip();
     }
 
     private void updateChip() {
         if (session == null) return;
-        int cur = scrollMode ? scrollView.getVisiblePage() : pageView.getPage();
-        pageChip.setText(getString(R.string.page_of, cur + 1, session.pageCount));
+        if (!scrollMode) currentPage = pageView.getPage();
+        pageChip.setText(getString(R.string.page_of, currentPage + 1, session.pageCount));
     }
 
     private void askPage() {
@@ -545,7 +556,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         final EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setHint("1 - " + session.pageCount);
-        input.setText(String.valueOf(pageView.getPage() + 1));
+        input.setText(String.valueOf(currentPage + 1));
         input.setSelectAllOnFocus(true);
         new AlertDialog.Builder(this)
                 .setTitle(R.string.go_to_page)
