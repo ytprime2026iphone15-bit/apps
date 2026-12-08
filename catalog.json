@@ -40,12 +40,12 @@
    "id": "com.mohamed.pdf",
    "name": "قارئ PDF",
    "desc": "افتح أي PDF، اكتب وظلل وعلّق، وامسح ورق بالكاميرا وحوّله PDF",
-   "notes": "v1.5: تقليب الصفحات بقى أسرع وأثبت، ومفيش صفحة بتفضل فاضية",
-   "versionCode": 6,
-   "versionName": "1.5",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.pdf-v6.apk",
-   "sha256": "8e882f2929863611b4c2feadec2359f8912025a4cb14acc3778e328659b34d01",
-   "size": 2361328,
+   "notes": "v1.6: بيفتح ملفات وورد (docx) وإكسيل (xlsx) وملفات نصية للقراءة",
+   "versionCode": 7,
+   "versionName": "1.6",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.pdf-v7.apk",
+   "sha256": "767e43da6c0ea289494d9d72b92b8a554fd7e980b32f1ffef912ccc8771bf0c7",
+   "size": 2373690,
    "cert": "76dbcbdb68f3285f06711abcdecec0e20a5ab50366f023716ba0ab4e83abd54e"
   }
  ]

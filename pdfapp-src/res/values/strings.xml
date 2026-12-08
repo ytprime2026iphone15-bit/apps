@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">قارئ PDF</string>
     <string name="tagline">افتح أي ملف PDF، اكتب عليه وظلل، واحفظ نسخة جديدة</string>
-    <string name="open_pdf">افتح ملف PDF</string>
+    <string name="open_pdf">افتح ملف</string>
     <string name="recent">آخر الملفات</string>
     <string name="no_recent">لسه مفتحتش أي ملف</string>
     <string name="hint">الملف الأصلي مش بيتغير. كل تعديل بيتحفظ في نسخة جديدة إنت تختار مكانها.</string>
@@ -62,4 +62,7 @@
     <string name="scan_delete_page">امسح الصفحة</string>
     <string name="scan_entry">امسح مستند بالكاميرا</string>
     <string name="scan_entry_hint">صوّر الورق، اقص الصفحة، وطلع PDF</string>
+    <string name="doc_empty">الملف فاضي أو مفيش نص فيه</string>
+    <string name="doc_reading">بيقرا الملف…</string>
+    <string name="pick_any">اختار ملف</string>
 </resources>

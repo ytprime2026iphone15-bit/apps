@@ -3,8 +3,14 @@
 Android PDF viewer/annotator with a camera document scanner. Pure framework code
 (no AndroidX, no Gradle): a plain `javac` + `aapt2` + `d8` + `apksigner` build.
 
-Package `com.mohamed.pdf`. Current published build: **versionCode 6, versionName 1.5**
-(sha256 `8e882f2929863611…`, signing cert `76dbcbdb68f3…`).
+Package `com.mohamed.pdf`. Current published build: **versionCode 7, versionName 1.6**
+(signing cert `76dbcbdb68f3…`).
+
+v1.6 adds a read-only viewer for .docx, .xlsx and plain text (`Office.java` + `TextDocActivity`),
+so the app opens more than PDFs. `Office` is plain JDK + SAX, no Android types, and
+`harness/OfficeTest.java` builds a small docx/xlsx with java.util.zip and checks what comes back:
+
+    javac -d /tmp/ot src/com/mohamed/pdf/Office.java harness/OfficeTest.java && java -cp /tmp/ot OfficeTest
 
 v1.5 is a page-turn hardening release with no visual change: a turned page never keeps
 drawing the previous page's bitmap, every page is drawn twice (a ~1000 px copy in a few
@@ -42,6 +48,25 @@ follow the visible page in scroll mode.
 The defaults point at `/tmp/sdk/...` paths from the machine that built v1.4; set the
 env vars (or the defaults) to wherever the SDK lives. `aapt2 link` needs `-A` pointed
 at the pdfbox assets, which is why `PBA` exists.
+
+## Rebuilding the toolchain on a fresh machine
+
+The build box is disposable, so this is how to get the four pieces back (all public):
+
+    mkdir -p /tmp/sdk /tmp/dl && cd /tmp/dl
+    curl -sSL -o jdk17.tar.gz "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
+    mkdir -p /tmp/sdk/jdk && tar xzf jdk17.tar.gz -C /tmp/sdk/jdk --strip-components=1
+    curl -sSL -o bt34.zip "https://dl.google.com/android/repository/build-tools_r34-linux.zip"
+    unzip -q bt34.zip -d /tmp/sdk/bt                        # -> /tmp/sdk/bt/android-14
+    curl -sSL -o plat.zip "https://dl.google.com/android/repository/platform-35_r01.zip"
+    unzip -q plat.zip -d /tmp/sdk/plat                      # -> /tmp/sdk/plat/android-35/android.jar
+    curl -sSL -o pdfbox.aar "https://repo1.maven.org/maven2/com/tom-roush/pdfbox-android/2.0.27.0/pdfbox-android-2.0.27.0.aar"
+    unzip -q pdfbox.aar classes.jar 'assets/*' -d /tmp/sdk/pdfbox
+
+`store-src/publish.py` has build-tools hardcoded at `/tmp/b/sdk/build-tools/34.0.0`, so
+symlink it before publishing:
+
+    mkdir -p /tmp/b/sdk/build-tools && ln -sfn /tmp/sdk/bt/android-14 /tmp/b/sdk/build-tools/34.0.0
 
 ## Build and sign
 

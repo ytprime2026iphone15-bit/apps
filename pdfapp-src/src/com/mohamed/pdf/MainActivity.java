@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     private void handleIntent(Intent intent) {
         if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null) {
             Uri uri = intent.getData();
-            open(uri, displayName(uri));
+            open(uri, displayName(uri), intent.getType());
         }
     }
 
@@ -71,7 +71,11 @@ public class MainActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
-        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "application/octet-stream"});
+        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                "application/pdf",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "text/plain"});
         try {
             startActivityForResult(i, REQ_OPEN);
         } catch (Exception e) {
@@ -93,12 +97,18 @@ public class MainActivity extends Activity {
     }
 
     private void open(Uri uri, String name) {
+        open(uri, name, null);
+    }
+
+    private void open(Uri uri, String name, String mime) {
         if (name == null || name.trim().isEmpty()) name = "document.pdf";
         Recents.add(this, uri.toString(), name);
-        Intent i = new Intent(this, PdfActivity.class);
+        boolean office = Office.isOfficeName(name)
+                || (mime != null && !"application/pdf".equals(mime) && Office.isOfficeMime(mime));
+        Intent i = new Intent(this, office ? TextDocActivity.class : PdfActivity.class);
         i.setData(uri);
-        i.putExtra(PdfActivity.EXTRA_URI, uri.toString());
-        i.putExtra(PdfActivity.EXTRA_NAME, name);
+        i.putExtra(TextDocActivity.EXTRA_URI, uri.toString());
+        i.putExtra(TextDocActivity.EXTRA_NAME, name);
         startActivity(i);
     }
 
