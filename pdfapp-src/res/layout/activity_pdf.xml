@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- top bar -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:background="@color/surface"
+            android:elevation="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="8dp">
+
+            <ImageButton
+                android:id="@+id/backBtn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/close"
+                android:padding="10dp"
+                android:src="@drawable/ic_back"
+                android:tint="@color/ink" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="middle"
+                    android:singleLine="true"
+                    android:textColor="@color/ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:textColor="@color/ink_soft"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/viewToggle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/scroll_mode"
+                android:padding="10dp"
+                android:src="@drawable/ic_scroll"
+                android:tint="@color/ink_soft" />
+
+            <ImageButton
+                android:id="@+id/saveBtn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/save"
+                android:padding="10dp"
+                android:src="@drawable/ic_save"
+                android:tint="@color/accent" />
+        </LinearLayout>
+
+        <com.mohamed.pdf.PdfPageView
+            android:id="@+id/pageView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.mohamed.pdf.PdfScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <!-- bottom tools -->
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_strip"
+            android:elevation="10dp"
+            android:orientation="vertical">
+
+            <HorizontalScrollView
+                android:id="@+id/colorScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/colorStrip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="2dp" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <LinearLayout
+                    android:id="@+id/toolView"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_hand" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_view" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/toolPen"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_pen" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_pen" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/toolMark"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_mark" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_mark" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/toolText"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_text" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_text" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/toolErase"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_erase" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_erase" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/undoBtn"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_undo" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/undo" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/redoBtn"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_redo" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/redo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#FFF7F8FB"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageButton
+                    android:id="@+id/navPrev"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_btn"
+                    android:contentDescription="@string/prev_page"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_chev_right"
+                    android:tint="@color/ink" />
+
+                <TextView
+                    android:id="@+id/pageChip"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="7dp"
+                    android:textColor="@color/ink"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/navNext"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_btn"
+                    android:contentDescription="@string/next_page"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_chev_left"
+                    android:tint="@color/ink" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- busy overlay -->
+    <LinearLayout
+        android:id="@+id/busy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#D9FFFFFF"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:indeterminateTint="@color/accent" />
+
+        <TextView
+            android:id="@+id/busyText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/ink"
+            android:textSize="14sp" />
+    </LinearLayout>
+</FrameLayout>

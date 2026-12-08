@@ -1,0 +1,6 @@
+out/
+gen/
+cls/
+*.jks
+*.apk
+*.idsig
