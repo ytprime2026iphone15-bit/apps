@@ -3,8 +3,15 @@
 Android PDF viewer/annotator with a camera document scanner. Pure framework code
 (no AndroidX, no Gradle): a plain `javac` + `aapt2` + `d8` + `apksigner` build.
 
-Package `com.mohamed.pdf`. Current published build: **versionCode 7, versionName 1.6**
+Package `com.mohamed.pdf`. Current published build: **versionCode 8, versionName 1.7**
 (signing cert `76dbcbdb68f3…`).
+
+v1.7 adds two annotation tools: a whiteout box (`Annotation.WHITE`, drag a box, it is filled
+paper white in the export) and image insertion (`Annotation.IMAGE`, pick a picture, drag the
+box it goes into, proportions kept). Both are ordinary annotations, so undo, erase and the
+saved annotation file work on them, and both are drawn by the vector and raster export paths.
+Inserted pictures are copied to `getFilesDir()/imgs`, not the cache, so a saved annotation
+still finds its picture later.
 
 v1.6 adds a read-only viewer for .docx, .xlsx and plain text (`Office.java` + `TextDocActivity`),
 so the app opens more than PDFs. `Office` is plain JDK + SAX, no Android types, and

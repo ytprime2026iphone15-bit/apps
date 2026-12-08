@@ -28,6 +28,8 @@ public class PdfPageView extends View {
     public static final int MODE_MARK = 2;
     public static final int MODE_TEXT = 3;
     public static final int MODE_ERASE = 4;
+    public static final int MODE_WHITE = 5;
+    public static final int MODE_IMAGE = 6;
 
     public interface Listener {
         void onRequestRender(int page, float scale);
@@ -74,6 +76,9 @@ public class PdfPageView extends View {
     private final GestureDetector tapDetector;
 
     private boolean drawing = false;
+    private boolean boxing = false;
+    private float boxX0, boxY0, boxX1, boxY1;
+    private String pendingImage;
     private final List<float[]> current = new ArrayList<>();
     private float downX, downY, lastX, lastY;
     private boolean moved = false;
@@ -234,6 +239,11 @@ public class PdfPageView extends View {
         return mode;
     }
 
+    /** The picture the next drag on the page will drop. */
+    public void setPendingImage(String path) {
+        pendingImage = path;
+    }
+
     public void setColor(int c) {
         color = c;
     }
@@ -385,6 +395,22 @@ public class PdfPageView extends View {
 
         drawAnnotations(canvas, r);
 
+        if (boxing) {
+            paperPaint.setColor(0x33FFFFFF);
+            canvas.drawRect(r.left + Math.min(boxX0, boxX1) * r.width(),
+                    r.top + Math.min(boxY0, boxY1) * r.height(),
+                    r.left + Math.max(boxX0, boxX1) * r.width(),
+                    r.top + Math.max(boxY0, boxY1) * r.height(), paperPaint);
+            inkPaint.setStyle(Paint.Style.STROKE);
+            inkPaint.setStrokeWidth(dp(1.5f));
+            inkPaint.setColor(0xFF2F6BFF);
+            canvas.drawRect(r.left + Math.min(boxX0, boxX1) * r.width(),
+                    r.top + Math.min(boxY0, boxY1) * r.height(),
+                    r.left + Math.max(boxX0, boxX1) * r.width(),
+                    r.top + Math.max(boxY0, boxY1) * r.height(), inkPaint);
+            inkPaint.setStyle(Paint.Style.FILL);
+        }
+
         if (drawing && current.size() > 1) {
             drawStroke(canvas, r, current, mode == MODE_MARK ? markWidth : penWidth, color, mode == MODE_MARK);
         }
@@ -396,6 +422,22 @@ public class PdfPageView extends View {
         for (int i = 0; i < anns.size(); i++) {
             Annotation a = anns.get(i);
             if (a == null || a.isEmpty()) continue;
+            if (a.isBox()) {
+                RectF box = new RectF(r.left + Math.min(a.pts[0], a.pts[2]) * w,
+                        r.top + Math.min(a.pts[1], a.pts[3]) * h,
+                        r.left + Math.max(a.pts[0], a.pts[2]) * w,
+                        r.top + Math.max(a.pts[1], a.pts[3]) * h);
+                if (a.type == Annotation.WHITE) {
+                    paperPaint.setColor(0xFFFFFFFF);
+                    canvas.drawRect(box, paperPaint);
+                } else {
+                    Bitmap pic = Images.get(a.text);
+                    if (pic != null && !pic.isRecycled()) {
+                        canvas.drawBitmap(pic, null, fit(pic, box), bitmapPaint);
+                    }
+                }
+                continue;
+            }
             if (a.type == Annotation.TEXT) {
                 textPaint.setColor(a.color);
                 textPaint.setTextSize(a.textSize * h);
@@ -409,6 +451,18 @@ public class PdfPageView extends View {
                 drawStroke(canvas, r, pts, a.width, a.color, a.type == Annotation.MARK);
             }
         }
+    }
+
+    /** Fits a picture inside a box without stretching it. */
+    static RectF fit(Bitmap pic, RectF box) {
+        float bw = box.width();
+        float bh = box.height();
+        float scale = Math.min(bw / pic.getWidth(), bh / pic.getHeight());
+        float w = pic.getWidth() * scale;
+        float h = pic.getHeight() * scale;
+        float left = box.left + (bw - w) / 2f;
+        float top = box.top + (bh - h) / 2f;
+        return new RectF(left, top, left + w, top + h);
     }
 
     private void drawStroke(Canvas canvas, RectF r, List<float[]> pts, float widthFrac, int color, boolean mark) {
@@ -440,6 +494,32 @@ public class PdfPageView extends View {
 
     private float dp(float v) {
         return v * getResources().getDisplayMetrics().density;
+    }
+
+    private boolean isBoxMode() {
+        return mode == MODE_WHITE || mode == MODE_IMAGE;
+    }
+
+    private float[] norm(float x, float y) {
+        RectF r = pageRect();
+        if (r.width() <= 0 || r.height() <= 0) return new float[]{0f, 0f};
+        return new float[]{(x - r.left) / r.width(), (y - r.top) / r.height()};
+    }
+
+    private void finishBox() {
+        if (listener == null) return;
+        float w = Math.abs(boxX1 - boxX0);
+        float h = Math.abs(boxY1 - boxY0);
+        if (mode == MODE_WHITE) {
+            if (w * pageRect().width() < dp(8f) || h * pageRect().height() < dp(8f)) return;
+            listener.onAdd(Annotation.box(Annotation.WHITE, boxX0, boxY0, boxX1, boxY1, null));
+        } else {
+            if (pendingImage == null) return;
+            if (w * pageRect().width() < dp(24f) || h * pageRect().height() < dp(24f)) return;
+            listener.onAdd(Annotation.box(Annotation.IMAGE, boxX0, boxY0, boxX1, boxY1, pendingImage));
+            pendingImage = null;
+        }
+        invalidate();
     }
 
     private boolean isDrawMode() {
@@ -481,6 +561,15 @@ public class PdfPageView extends View {
         int action = ev.getActionMasked();
         switch (action) {
             case MotionEvent.ACTION_DOWN:
+                if (isBoxMode() && pageRect().contains(ev.getX(), ev.getY())) {
+                    float[] n = norm(ev.getX(), ev.getY());
+                    boxX0 = boxX1 = n[0];
+                    boxY0 = boxY1 = n[1];
+                    boxing = true;
+                    drawing = false;
+                    invalidate();
+                    return true;
+                }
                 downX = lastX = ev.getX();
                 downY = lastY = ev.getY();
                 moved = false;
@@ -500,6 +589,13 @@ public class PdfPageView extends View {
                 }
                 return true;
             case MotionEvent.ACTION_MOVE:
+                if (boxing) {
+                    float[] n = norm(ev.getX(), ev.getY());
+                    boxX1 = n[0];
+                    boxY1 = n[1];
+                    invalidate();
+                    return true;
+                }
                 if (drawing && ev.getPointerCount() == 1 && !scaleDetector.isInProgress()) {
                     addPoint(ev.getX(), ev.getY());
                     invalidate();
@@ -519,6 +615,11 @@ public class PdfPageView extends View {
                 }
                 return true;
             case MotionEvent.ACTION_UP:
+                if (boxing) {
+                    boxing = false;
+                    finishBox();
+                    return true;
+                }
                 if (drawing) {
                     finishStroke();
                 } else if (!moved) {
@@ -531,6 +632,7 @@ public class PdfPageView extends View {
                 return true;
             case MotionEvent.ACTION_CANCEL:
                 drawing = false;
+                boxing = false;
                 current.clear();
                 invalidate();
                 return true;
@@ -578,6 +680,15 @@ public class PdfPageView extends View {
         float h = r.height();
         for (int i = anns.size() - 1; i >= 0; i--) {
             Annotation a = anns.get(i);
+            if (a.isBox()) {
+                float tol = dp(8f);
+                float left = r.left + Math.min(a.pts[0], a.pts[2]) * w;
+                float right = r.left + Math.max(a.pts[0], a.pts[2]) * w;
+                float top = r.top + Math.min(a.pts[1], a.pts[3]) * h;
+                float bottom = r.top + Math.max(a.pts[1], a.pts[3]) * h;
+                if (x >= left - tol && x <= right + tol && y >= top - tol && y <= bottom + tol) return a;
+                continue;
+            }
             if (a.type == Annotation.TEXT) {
                 textPaint.setTextSize(a.textSize * h);
                 float tw = textPaint.measureText(a.text == null ? "" : a.text);

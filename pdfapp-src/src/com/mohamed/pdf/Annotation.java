@@ -12,6 +12,10 @@ public class Annotation {
     public static final int INK = 0;
     public static final int MARK = 1;
     public static final int TEXT = 2;
+    /** A filled white box over the page: pts holds x0,y0,x1,y1 of its corners. */
+    public static final int WHITE = 3;
+    /** An image placed on the page: pts holds the box, text holds the file path. */
+    public static final int IMAGE = 4;
 
     public int type;
     public int color;
@@ -19,7 +23,7 @@ public class Annotation {
     public float width;
     /** flattened normalised x,y pairs */
     public float[] pts;
-    /** TEXT only */
+    /** TEXT only: the text. IMAGE only: the path of the picture file. */
     public String text;
     /** TEXT only: font size as a fraction of the page height */
     public float textSize;
@@ -52,8 +56,31 @@ public class Annotation {
         return a;
     }
 
+    /** A box on the page: whiteout when type is WHITE, a picture when type is IMAGE. */
+    public static Annotation box(int type, float x0, float y0, float x1, float y1, String path) {
+        Annotation a = new Annotation();
+        a.type = type;
+        a.color = 0xFFFFFFFF;
+        a.pts = new float[]{
+                Math.min(x0, x1), Math.min(y0, y1),
+                Math.max(x0, x1), Math.max(y0, y1)};
+        a.text = path;
+        return a;
+    }
+
+    public boolean isBox() {
+        return type == WHITE || type == IMAGE;
+    }
+
     public boolean isEmpty() {
         if (type == TEXT) return text == null || text.trim().isEmpty();
+        if (isBox()) {
+            if (pts == null || pts.length < 4) return true;
+            float w = Math.abs(pts[2] - pts[0]);
+            float h = Math.abs(pts[3] - pts[1]);
+            if (type == IMAGE) return text == null || text.trim().isEmpty() || w < 0.01f || h < 0.01f;
+            return w < 0.004f || h < 0.004f;
+        }
         return pts == null || pts.length < 4;
     }
 
@@ -71,6 +98,7 @@ public class Annotation {
             JSONArray arr = new JSONArray();
             for (float f : pts) arr.put((double) f);
             o.put("p", arr);
+            if (type == IMAGE) o.put("s", text == null ? "" : text);
         }
         return o;
     }
@@ -91,6 +119,7 @@ public class Annotation {
             if (arr == null) arr = new JSONArray();
             a.pts = new float[arr.length()];
             for (int i = 0; i < arr.length(); i++) a.pts[i] = (float) arr.optDouble(i, 0);
+            if (a.type == IMAGE) a.text = o.optString("s", "");
         }
         return a;
     }

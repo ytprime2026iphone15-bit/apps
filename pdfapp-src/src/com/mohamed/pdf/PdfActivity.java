@@ -37,6 +37,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
     public static final String EXTRA_NAME = "name";
 
     private static final int REQ_CREATE = 21;
+    private static final int REQ_IMAGE = 22;
 
     private static final int[] COLORS = {
             0xFF101828, 0xFFE03131, 0xFF2F6BFF, 0xFF2F9E44,
@@ -44,8 +45,10 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
     };
     private static final float[] WIDTHS = {0.0022f, 0.0035f, 0.0062f};
 
+    /** Indexed by mode, so TOOL_IDS[PdfPageView.MODE_PEN] is the pen button. */
     private static final int[] TOOL_IDS = {
-            R.id.toolView, R.id.toolPen, R.id.toolMark, R.id.toolText, R.id.toolErase
+            R.id.toolView, R.id.toolPen, R.id.toolMark, R.id.toolText, R.id.toolErase,
+            R.id.toolWhite, R.id.toolImage
     };
 
     private PdfPageView pageView;
@@ -386,6 +389,7 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         mode = m;
         pageView.setMode(m);
         scrollView.setMode(m);
+        if (m == PdfPageView.MODE_IMAGE) pickImage();
         for (int i = 0; i < TOOL_IDS.length; i++) {
             LinearLayout btn = findViewById(TOOL_IDS[i]);
             boolean selected = i == m;
@@ -399,6 +403,39 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         boolean show = m == PdfPageView.MODE_PEN || m == PdfPageView.MODE_MARK
                 || m == PdfPageView.MODE_TEXT;
         colorScroll.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    /** Picks a picture from the gallery, then the next drag on the page places it. */
+    private void pickImage() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("image/*");
+        try {
+            startActivityForResult(i, REQ_IMAGE);
+        } catch (Throwable t) {
+            Toast.makeText(this, R.string.open_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void placeImage(Uri uri) {
+        try {
+            File dir = new File(getFilesDir(), "imgs");
+            if (!dir.exists()) dir.mkdirs();
+            File out = new File(dir, "img_" + System.currentTimeMillis() + ".jpg");
+            InputStream in = getContentResolver().openInputStream(uri);
+            if (in == null) throw new java.io.IOException("no stream");
+            FileOutputStream fos = new FileOutputStream(out);
+            byte[] buf = new byte[64 * 1024];
+            int n;
+            while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
+            fos.close();
+            in.close();
+            pageView.setPendingImage(out.getAbsolutePath());
+            scrollView.setPendingImage(out.getAbsolutePath());
+            Toast.makeText(this, R.string.place_image, Toast.LENGTH_LONG).show();
+        } catch (Throwable t) {
+            Toast.makeText(this, R.string.open_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void buildColorStrip() {
@@ -681,6 +718,12 @@ public class PdfActivity extends Activity implements PdfPageView.Listener, PdfSc
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_CREATE && resultCode == RESULT_OK && data != null && data.getData() != null) {
             exportTo(data.getData());
+        } else if (requestCode == REQ_IMAGE) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                placeImage(data.getData());
+            } else if (mode == PdfPageView.MODE_IMAGE) {
+                setMode(PdfPageView.MODE_VIEW);
+            }
         }
     }
 

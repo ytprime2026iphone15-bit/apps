@@ -40,12 +40,12 @@
    "id": "com.mohamed.pdf",
    "name": "قارئ PDF",
    "desc": "افتح أي PDF، اكتب وظلل وعلّق، وامسح ورق بالكاميرا وحوّله PDF",
-   "notes": "v1.6: بيفتح ملفات وورد (docx) وإكسيل (xlsx) وملفات نصية للقراءة",
-   "versionCode": 7,
-   "versionName": "1.6",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.pdf-v7.apk",
-   "sha256": "767e43da6c0ea289494d9d72b92b8a554fd7e980b32f1ffef912ccc8771bf0c7",
-   "size": 2373690,
+   "notes": "v1.7: أداة تصحيح بتبيض أي جزء من الصفحة، وإضافة صور على الصفحة، والاتنين بيتحفظوا في الـPDF",
+   "versionCode": 8,
+   "versionName": "1.7",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.pdf-v8.apk",
+   "sha256": "0d8505420d054dfcb20599f40bf0b714f447072cf9df7afea177379620a6cff0",
+   "size": 2377931,
    "cert": "76dbcbdb68f3285f06711abcdecec0e20a5ab50366f023716ba0ab4e83abd54e"
   }
  ]

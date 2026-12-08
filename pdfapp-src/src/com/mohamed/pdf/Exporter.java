@@ -100,7 +100,11 @@ public class Exporter {
         try {
             for (Annotation a : list) {
                 if (a == null || a.isEmpty()) continue;
-                if (a.type == Annotation.TEXT) {
+                if (a.type == Annotation.WHITE) {
+                    drawWhiteMark(cs, a, rot, bw, bh, W, H, bx, by);
+                } else if (a.type == Annotation.IMAGE) {
+                    drawImageMark(doc, cs, a, rot, bw, bh, W, H, bx, by);
+                } else if (a.type == Annotation.TEXT) {
                     drawTextMark(doc, cs, a, rot, bw, bh, W, H, bx, by);
                 } else {
                     drawStrokeMark(cs, a, rot, bw, bh, W, H, bx, by);
@@ -163,6 +167,69 @@ public class Exporter {
                 }
             }
             if (started) cs.stroke();
+        } finally {
+            cs.restoreGraphicsState();
+        }
+    }
+
+    /** Fills the box with paper white, hiding whatever was printed under it. */
+    private static void drawWhiteMark(PDPageContentStream cs, Annotation a, int rot,
+                                      float bw, float bh, float W, float H, float bx, float by)
+            throws IOException {
+        float x0 = Math.min(a.pts[0], a.pts[2]) * W;
+        float x1 = Math.max(a.pts[0], a.pts[2]) * W;
+        float y0 = Math.min(a.pts[1], a.pts[3]) * H;
+        float y1 = Math.max(a.pts[1], a.pts[3]) * H;
+        float[] p00 = mapPoint(x0, y0, rot, bw, bh, bx, by);
+        float[] p10 = mapPoint(x1, y0, rot, bw, bh, bx, by);
+        float[] p11 = mapPoint(x1, y1, rot, bw, bh, bx, by);
+        float[] p01 = mapPoint(x0, y1, rot, bw, bh, bx, by);
+        cs.saveGraphicsState();
+        try {
+            cs.setNonStrokingColor(1f, 1f, 1f);
+            cs.moveTo(p00[0], p00[1]);
+            cs.lineTo(p10[0], p10[1]);
+            cs.lineTo(p11[0], p11[1]);
+            cs.lineTo(p01[0], p01[1]);
+            cs.closePath();
+            cs.fill();
+        } finally {
+            cs.restoreGraphicsState();
+        }
+    }
+
+    /** Drops a picture into the box, keeping its proportions. */
+    private static void drawImageMark(PDDocument doc, PDPageContentStream cs, Annotation a, int rot,
+                                      float bw, float bh, float W, float H, float bx, float by)
+            throws IOException {
+        Bitmap bmp = Images.get(a.text);
+        if (bmp == null || bmp.isRecycled()) return;
+        PDImageXObject img;
+        try {
+            img = LosslessFactory.createFromImage(doc, bmp);
+        } catch (Throwable t) {
+            return;
+        }
+        float x0 = Math.min(a.pts[0], a.pts[2]) * W;
+        float x1 = Math.max(a.pts[0], a.pts[2]) * W;
+        float y0 = Math.min(a.pts[1], a.pts[3]) * H;
+        float y1 = Math.max(a.pts[1], a.pts[3]) * H;
+        float scale = Math.min((x1 - x0) / bmp.getWidth(), (y1 - y0) / bmp.getHeight());
+        float wPt = bmp.getWidth() * scale;
+        float hPt = bmp.getHeight() * scale;
+        float left = x0 + ((x1 - x0) - wPt) / 2f;
+        float top = y0 + ((y1 - y0) - hPt) / 2f;
+
+        float[] bl = mapPoint(left, top + hPt, rot, bw, bh, bx, by);
+        float[] right = mapPoint(left + 1f, top + hPt, rot, bw, bh, bx, by);
+        float[] up = mapPoint(left, top + hPt - 1f, rot, bw, bh, bx, by);
+        Matrix m = new Matrix(
+                (right[0] - bl[0]) * wPt, (right[1] - bl[1]) * wPt,
+                (up[0] - bl[0]) * hPt, (up[1] - bl[1]) * hPt,
+                bl[0], bl[1]);
+        cs.saveGraphicsState();
+        try {
+            cs.drawImage(img, m);
         } finally {
             cs.restoreGraphicsState();
         }
@@ -285,6 +352,21 @@ public class Exporter {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         for (Annotation a : list) {
             if (a == null || a.isEmpty()) continue;
+            if (a.isBox()) {
+                RectF box = new RectF(Math.min(a.pts[0], a.pts[2]) * W, Math.min(a.pts[1], a.pts[3]) * H,
+                        Math.max(a.pts[0], a.pts[2]) * W, Math.max(a.pts[1], a.pts[3]) * H);
+                if (a.type == Annotation.WHITE) {
+                    paint.setStyle(Paint.Style.FILL);
+                    paint.setColor(0xFFFFFFFF);
+                    c.drawRect(box, paint);
+                } else {
+                    Bitmap pic = Images.get(a.text);
+                    if (pic != null && !pic.isRecycled()) {
+                        c.drawBitmap(pic, null, PdfPageView.fit(pic, box), paint);
+                    }
+                }
+                continue;
+            }
             if (a.type == Annotation.TEXT) {
                 paint.setStyle(Paint.Style.FILL);
                 paint.setColor(a.color);

@@ -62,6 +62,10 @@
     <string name="scan_delete_page">امسح الصفحة</string>
     <string name="scan_entry">امسح مستند بالكاميرا</string>
     <string name="scan_entry_hint">صوّر الورق، اقص الصفحة، وطلع PDF</string>
+    <string name="tool_white">تصحيح</string>
+    <string name="tool_image">صورة</string>
+    <string name="pick_image">اختار صورة</string>
+    <string name="place_image">اسحب على الصفحة عشان تحط الصورة</string>
     <string name="doc_empty">الملف فاضي أو مفيش نص فيه</string>
     <string name="doc_reading">بيقرا الملف…</string>
     <string name="pick_any">اختار ملف</string>

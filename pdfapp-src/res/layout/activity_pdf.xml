@@ -180,6 +180,32 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/toolWhite"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_whiteout" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_white" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/toolImage"
+                    style="@style/ToolButton">
+
+                    <ImageView
+                        style="@style/ToolIcon"
+                        android:src="@drawable/ic_image" />
+
+                    <TextView
+                        style="@style/ToolLabel"
+                        android:text="@string/tool_image" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/toolErase"
                     style="@style/ToolButton">
 

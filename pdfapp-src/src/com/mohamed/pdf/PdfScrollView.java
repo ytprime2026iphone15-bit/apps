@@ -70,6 +70,9 @@ public class PdfScrollView extends View {
 
     private boolean drawing = false;
     private int drawPage = -1;
+    private boolean boxing = false;
+    private float boxX0, boxY0, boxX1, boxY1;
+    private String pendingImage;
     private final List<float[]> current = new ArrayList<>();
     private float downX, downY, lastY;
     private boolean moved = false;
@@ -113,6 +116,11 @@ public class PdfScrollView extends View {
 
     public void setColor(int c) {
         color = c;
+    }
+
+    /** The picture the next drag on a page will drop. */
+    public void setPendingImage(String path) {
+        pendingImage = path;
     }
 
     public void setPenWidth(float w) {
@@ -258,6 +266,21 @@ public class PdfScrollView extends View {
                 canvas.drawBitmap(b, null, r, bmpPaint);
             }
             drawAnnotations(canvas, r, i);
+            if (boxing && drawPage == i) {
+                paper.setColor(0x33FFFFFF);
+                canvas.drawRect(r.left + Math.min(boxX0, boxX1) * r.width(),
+                        r.top + Math.min(boxY0, boxY1) * r.height(),
+                        r.left + Math.max(boxX0, boxX1) * r.width(),
+                        r.top + Math.max(boxY0, boxY1) * r.height(), paper);
+                ink.setStyle(Paint.Style.STROKE);
+                ink.setStrokeWidth(dp(1.5f));
+                ink.setColor(0xFF2F6BFF);
+                canvas.drawRect(r.left + Math.min(boxX0, boxX1) * r.width(),
+                        r.top + Math.min(boxY0, boxY1) * r.height(),
+                        r.left + Math.max(boxX0, boxX1) * r.width(),
+                        r.top + Math.max(boxY0, boxY1) * r.height(), ink);
+                ink.setStyle(Paint.Style.FILL);
+            }
             if (drawing && drawPage == i && current.size() > 1) {
                 drawStroke(canvas, r, current, mode == PdfPageView.MODE_MARK ? markWidth : penWidth,
                         color, mode == PdfPageView.MODE_MARK);
@@ -273,6 +296,22 @@ public class PdfScrollView extends View {
         for (int i = 0; i < list.size(); i++) {
             Annotation a = list.get(i);
             if (a == null || a.isEmpty()) continue;
+            if (a.isBox()) {
+                RectF box = new RectF(r.left + Math.min(a.pts[0], a.pts[2]) * w,
+                        r.top + Math.min(a.pts[1], a.pts[3]) * h,
+                        r.left + Math.max(a.pts[0], a.pts[2]) * w,
+                        r.top + Math.max(a.pts[1], a.pts[3]) * h);
+                if (a.type == Annotation.WHITE) {
+                    paper.setColor(0xFFFFFFFF);
+                    canvas.drawRect(box, paper);
+                } else {
+                    Bitmap pic = Images.get(a.text);
+                    if (pic != null && !pic.isRecycled()) {
+                        canvas.drawBitmap(pic, null, PdfPageView.fit(pic, box), bmpPaint);
+                    }
+                }
+                continue;
+            }
             if (a.type == Annotation.TEXT) {
                 txt.setColor(a.color);
                 txt.setTextSize(a.textSize * h);
@@ -316,6 +355,33 @@ public class PdfScrollView extends View {
         ink.setAlpha(255);
     }
 
+    private boolean isBoxMode() {
+        return mode == PdfPageView.MODE_WHITE || mode == PdfPageView.MODE_IMAGE;
+    }
+
+    private float[] norm(float x, float y, int page) {
+        RectF r = rectOf(page);
+        if (r.width() <= 0 || r.height() <= 0) return new float[]{0f, 0f};
+        return new float[]{(x - r.left) / r.width(), (y - r.top) / r.height()};
+    }
+
+    private void finishBox() {
+        if (listener == null || drawPage < 0) return;
+        RectF r = rectOf(drawPage);
+        float w = Math.abs(boxX1 - boxX0) * r.width();
+        float h = Math.abs(boxY1 - boxY0) * r.height();
+        if (mode == PdfPageView.MODE_WHITE) {
+            if (w < dp(8f) || h < dp(8f)) return;
+            listener.onAdd(Annotation.box(Annotation.WHITE, boxX0, boxY0, boxX1, boxY1, null), drawPage);
+        } else {
+            if (pendingImage == null) return;
+            if (w < dp(24f) || h < dp(24f)) return;
+            listener.onAdd(Annotation.box(Annotation.IMAGE, boxX0, boxY0, boxX1, boxY1, pendingImage), drawPage);
+            pendingImage = null;
+        }
+        invalidate();
+    }
+
     private boolean isDrawMode() {
         return mode == PdfPageView.MODE_PEN || mode == PdfPageView.MODE_MARK;
     }
@@ -334,10 +400,26 @@ public class PdfScrollView extends View {
                 moved = false;
                 drawing = isDrawMode();
                 drawPage = pageAt(ev.getY());
+                if (isBoxMode() && drawPage >= 0) {
+                    float[] n = norm(ev.getX(), ev.getY(), drawPage);
+                    boxX0 = boxX1 = n[0];
+                    boxY0 = boxY1 = n[1];
+                    boxing = true;
+                    drawing = false;
+                    invalidate();
+                    return true;
+                }
                 current.clear();
                 if (drawing && drawPage >= 0) addPoint(ev.getX(), ev.getY(), drawPage);
                 return true;
             case MotionEvent.ACTION_MOVE:
+                if (boxing && drawPage >= 0) {
+                    float[] n = norm(ev.getX(), ev.getY(), drawPage);
+                    boxX1 = n[0];
+                    boxY1 = n[1];
+                    invalidate();
+                    return true;
+                }
                 float dy = ev.getY() - lastY;
                 if (Math.abs(ev.getY() - downY) > dp(6) || Math.abs(ev.getX() - downX) > dp(6)) moved = true;
                 if (drawing && drawPage >= 0 && !moved) {
@@ -354,6 +436,15 @@ public class PdfScrollView extends View {
                 invalidate();
                 return true;
             case MotionEvent.ACTION_UP:
+                if (boxing) {
+                    boxing = false;
+                    finishBox();
+                    if (tracker != null) {
+                        tracker.recycle();
+                        tracker = null;
+                    }
+                    return true;
+                }
                 if (drawing) {
                     finishStroke();
                 } else if (!moved) {
@@ -465,6 +556,15 @@ public class PdfScrollView extends View {
         float h = r.height();
         for (int i = list.size() - 1; i >= 0; i--) {
             Annotation a = list.get(i);
+            if (a.isBox()) {
+                float tol = dp(8f);
+                float left = r.left + Math.min(a.pts[0], a.pts[2]) * w;
+                float right = r.left + Math.max(a.pts[0], a.pts[2]) * w;
+                float top = r.top + Math.min(a.pts[1], a.pts[3]) * h;
+                float bottom = r.top + Math.max(a.pts[1], a.pts[3]) * h;
+                if (x >= left - tol && x <= right + tol && y >= top - tol && y <= bottom + tol) return a;
+                continue;
+            }
             if (a.type == Annotation.TEXT) {
                 txt.setTextSize(a.textSize * h);
                 float tw = txt.measureText(a.text == null ? "" : a.text);
