@@ -69,6 +69,8 @@ Same meaning everywhere, but the profile field caps at 101 characters:
 
 ## Stories
 
+Owned by the follow-on agent from Dec 17; the rules below are kept for reference. This agent posts no stories.
+
 Five a day on the Facebook Page and the personal profile: two in the morning, one midday, two in the evening. Instagram Stories are app-only — the web session has no story creation at all, so Instagram carries reels only.
 
 Assets: a 15-second vertical cut from a point where the ayah text is on screen, same 1080x1920 shape, logo small in a corner only if it does not cover the text; a still frame is acceptable for one of the five. Build them with ffmpeg from the original build files and check each by rendering a frame. Save as /downloads/stories-YYYYMMDD-<label>.mp4.
