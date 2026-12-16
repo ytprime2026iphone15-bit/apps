@@ -58,3 +58,17 @@ the session is written back on release.
 - `facebook-reel.md` — posting a Reel to the Page and to the personal profile
 - `instagram-reel.md` — posting a Reel to Instagram
 - `pitfalls.md` — the traps that cost time
+
+## Bios
+
+Same meaning everywhere, but the profile field caps at 101 characters:
+
+- Facebook Page (short description, 105 chars): قناة نور القرآن — تلاوات قرآنية قصيرة يومية مع النص على الشاشة، وتسجيلات كاملة للسور بصوت مقرئين مرخّصين.
+- Facebook personal profile (bio, 100 chars, "قناة" dropped to fit): نور القرآن — تلاوات قرآنية قصيرة يومية مع النص على الشاشة، وتسجيلات كاملة للسور بصوت مقرئين مرخّصين.
+- Instagram (bio, 150 cap): قناة نور القرآن — تلاوات قرآنية قصيرة يومية 🕌
+
+## Stories
+
+Five a day on the Facebook Page and the personal profile: two in the morning, one midday, two in the evening. Instagram Stories are app-only — the web session has no story creation at all, so Instagram carries reels only.
+
+Assets: a 15-second vertical cut from a point where the ayah text is on screen, same 1080x1920 shape, logo small in a corner only if it does not cover the text; a still frame is acceptable for one of the five. Build them with ffmpeg from the original build files and check each by rendering a frame. Save as /downloads/stories-YYYYMMDD-<label>.mp4.

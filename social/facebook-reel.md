@@ -41,3 +41,10 @@ identity is active before starting, or the post lands on the Page.
 Open the reel URL signed in and check three things: the page or profile name, the video
 playing with the ayah text, and the caption with the licence block. Unauthenticated views
 return HTTP 400 from here, so there is no logged-out check available.
+
+## Personal profile composer detail
+
+`بم تفكر؟` opens the post dialog. Then `إضافة إلى منشورك` → `صورة/فيديو` and attach the file with
+`upload-file --ref` on that button. The composer confirms with `صورة/فيديو، تمت إضافة عنصر واحد`.
+Caption goes in the same dialog, then `نشر`. The post lands on the profile as a reel and its
+permalink is `facebook.com/permalink.php?story_fbid=<id>&id=61597626601471`.

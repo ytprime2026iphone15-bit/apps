@@ -25,3 +25,6 @@
   from the sandbox, and yt-dlp on youtube.com hits "confirm you're not a bot". Verification
   is done signed in, in the cloud browser.
 - **Longs do not fit Instagram.** 34-minute files go to Facebook only.
+- **Personal profile bio caps at 101 characters.** The Page description takes 255, so the same sentence cannot be identical on both; the profile version drops the leading "قناة".
+- **Instagram has no story creation on web.** The signed-in interface offers Home, Reels, Messages, Search, Notifications, New post, Profile, Settings only; "New post" builds feed posts and reels. Stories need the app.
+- **Facebook profile composer:** open "بم تفكر؟" (not the صورة/فيديو chip, which opens a native dialog), then إضافة إلى منشورك → صورة/فيديو, attach the file, type the caption, نشر. Video posts on a profile publish as reels.
