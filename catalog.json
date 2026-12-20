@@ -52,12 +52,12 @@
    "id": "com.mohamed.dl",
    "name": "نزّلها",
    "desc": "حمّل فيديو أو صوت من يوتيوب وتيك توك وفيسبوك وانستجرام وأكتر من ١٠٠٠ موقع، بكل الجودات",
-   "notes": "v1.2: إصلاح سبب الإغلاق عند الفتح (خطأ برمجي في زر المسح)، وبناء بجريدل الرسمي، واختبار فتح ١٠ مرات",
-   "versionCode": 3,
-   "versionName": "1.2",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.dl-v3.apk",
-   "sha256": "6f7689a03c6317e32e466e75071a443a427a052ac9ecfb1aff584cfda34130ff",
-   "size": 65621819,
+   "notes": "v1.3: رسايل أخطاء عربية أوضح (403 / موقع مش مدعوم)، والتفاصيل التقنية بقت في شاشة الخطأ بدل الرسالة السريعة",
+   "versionCode": 4,
+   "versionName": "1.3",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.dl-v4.apk",
+   "sha256": "8009508b4c88d05d4cfffee21144403e8d0da86b3f748c2740b9a14656264ae6",
+   "size": 65622635,
    "cert": "989568f879cdbeadb4aa3205ed40e82dea1c737f82c136ca45ede723a202cef4"
   }
  ]
