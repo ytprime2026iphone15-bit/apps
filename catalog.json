@@ -59,6 +59,18 @@
    "sha256": "8009508b4c88d05d4cfffee21144403e8d0da86b3f748c2740b9a14656264ae6",
    "size": 65622635,
    "cert": "989568f879cdbeadb4aa3205ed40e82dea1c737f82c136ca45ede723a202cef4"
+  },
+  {
+   "id": "com.mohamed.vpn",
+   "name": "VPN سريع",
+   "desc": "VPN مجاني سريع على شبكة كلاودفلير — أقرب سيرفر وأقل بنج",
+   "notes": "v1.0: أول نسخة — اتصال بضغطة، اختيار أسرع سيرفر تلقائي مع بدائل، بنج لكل سيرفر مرتب من الأقل، سرعة جوجل وروبلوكس وRocket League قبل وبعد، عداد استهلاك، سجل اتصال",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.vpn-v1.apk",
+   "sha256": "815e1d82618a6bffc5ec0a3f38693fc8b94aebbb3595a5595a43c47ad69e1094",
+   "size": 6986271,
+   "cert": "f28c47c17d9b3af6ca3b13f8141d8c10442b271e94169b6f23130eb7de572747"
   }
  ]
 }
