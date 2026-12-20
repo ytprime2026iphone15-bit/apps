@@ -47,6 +47,18 @@
    "sha256": "0d8505420d054dfcb20599f40bf0b714f447072cf9df7afea177379620a6cff0",
    "size": 2377931,
    "cert": "76dbcbdb68f3285f06711abcdecec0e20a5ab50366f023716ba0ab4e83abd54e"
+  },
+  {
+   "id": "com.mohamed.dl",
+   "name": "نزّلها",
+   "desc": "حمّل فيديو أو صوت من يوتيوب وتيك توك وفيسبوك وانستجرام وأكتر من ١٠٠٠ موقع، بكل الجودات",
+   "notes": "v1.0: أول إصدار — كل الجودات، دمج الصوت مع الفيديو، تحويل MP3، مشاركة اللينك من أي تطبيق، وحفظ في مجلد نزّلها",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.dl-v1.apk",
+   "sha256": "76cf4c3cbf793d49b001ceed2c72d29630af2a8870c99732b8a8f66496132ed1",
+   "size": 60117274,
+   "cert": "989568f879cdbeadb4aa3205ed40e82dea1c737f82c136ca45ede723a202cef4"
   }
  ]
 }
