@@ -52,12 +52,12 @@
    "id": "com.mohamed.vpn",
    "name": "VPN سريع",
    "desc": "VPN مجاني سريع على شبكة كلاودفلير — أقرب سيرفر وأقل بنج",
-   "notes": "v1.4: بيجرب لوحده OpenVPN على TCP 443 وUDP وWireGuard وShadowsocks وXray وSSH وبروكسي SOCKS5/HTTP، وبينتقل للمسار اللي بعده لو واحد فشل، ومش بيقول متصل غير لما الخروج يتأكد فعليًا",
+   "notes": "v1.4: بيجرب لوحده OpenVPN (TCP 443 وUDP) وWireGuard وShadowsocks وXray وSSH وبروكسي SOCKS5/HTTP، وبينتقل للمسار اللي بعده لو واحد فشل، ومش بيقول متصل غير لما الخروج يتأكد. شكل جديد غامق، علم الدولة ومكانها، وسطر بيقول آخر سبب فشل",
    "versionCode": 5,
    "versionName": "1.4",
    "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.vpn-v5.apk",
-   "sha256": "08abfbb240589527b788343de09516de640cbbb7f6af238e7446f64a0658da11",
-   "size": 53747745,
+   "sha256": "c72cba7374c40ccc6029421e06ab13d5dd9040f760abf9a9319cfce5ddb7d848",
+   "size": 53753557,
    "cert": "f28c47c17d9b3af6ca3b13f8141d8c10442b271e94169b6f23130eb7de572747"
   },
   {
