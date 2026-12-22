@@ -25,18 +25,6 @@
    "cert": "3d677795bc1726a367b37b8473df5ba1da2ec0394d5c9d0f6ecc41c17d8aabb1"
   },
   {
-   "id": "com.samer.routerctl",
-   "name": "الراوتر",
-   "desc": "تحكم في الراوتر",
-   "notes": "v2.2",
-   "versionCode": 22,
-   "versionName": "2.2",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.samer.routerctl-v22.apk",
-   "sha256": "74dc34e5381b106ebe8c0853517d188bff9575a7f66ee25c583557b5078745c5",
-   "size": 74214,
-   "cert": "7523b0a652ad133dff2a0f04c19a94f471a01f5396e1dc6f6a77854163126c37"
-  },
-  {
    "id": "com.mohamed.pdf",
    "name": "قارئ PDF",
    "desc": "افتح أي PDF، اكتب وظلل وعلّق، وامسح ورق بالكاميرا وحوّله PDF",
@@ -64,13 +52,25 @@
    "id": "com.mohamed.vpn",
    "name": "VPN سريع",
    "desc": "VPN مجاني سريع على شبكة كلاودفلير — أقرب سيرفر وأقل بنج",
-   "notes": "v1.0: أول نسخة — اتصال بضغطة، اختيار أسرع سيرفر تلقائي مع بدائل، بنج لكل سيرفر مرتب من الأقل، سرعة جوجل وروبلوكس وRocket League قبل وبعد، عداد استهلاك، سجل اتصال",
-   "versionCode": 1,
-   "versionName": "1.0",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.vpn-v1.apk",
-   "sha256": "815e1d82618a6bffc5ec0a3f38693fc8b94aebbb3595a5595a43c47ad69e1094",
-   "size": 6986271,
+   "notes": "v1.4: بيجرب لوحده OpenVPN على TCP 443 وUDP وWireGuard وShadowsocks وXray وSSH وبروكسي SOCKS5/HTTP، وبينتقل للمسار اللي بعده لو واحد فشل، ومش بيقول متصل غير لما الخروج يتأكد فعليًا",
+   "versionCode": 5,
+   "versionName": "1.4",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.vpn-v5.apk",
+   "sha256": "4bb2c0b3785c74811da1e73723552983458f93ee786a3f559fd4b455b981f7fe",
+   "size": 53746773,
    "cert": "f28c47c17d9b3af6ca3b13f8141d8c10442b271e94169b6f23130eb7de572747"
+  },
+  {
+   "id": "eg.prep2.exams",
+   "name": "امتحانات تانية إعدادي",
+   "desc": "امتحانات ومراجعة لتانية إعدادي",
+   "notes": "v3",
+   "versionCode": 3,
+   "versionName": "3",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/eg.prep2.exams-v3.apk",
+   "sha256": "1f2db5ed4e2bac1b1d4f1b6c959788763dbfc979fd4483594a76bb15aa8f0265",
+   "size": 84605668,
+   "cert": "3a02c18c0587c21baeb16f42671f25da7a5c7d2d300fa927f5157921b2d675cc"
   }
  ]
 }
