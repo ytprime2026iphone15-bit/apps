@@ -76,12 +76,12 @@
    "id": "com.mohamed.adbrowser",
    "name": "متصفح بلا إعلانات",
    "desc": "متصفح بيحجب الإعلانات في كل المواقع وفي يوتيوب",
-   "notes": "أول إصدار: تبويبات، إشارات، سجل، تنزيلات، تصفح خاص، منع إعلانات بقواعد محلية",
-   "versionCode": 1,
-   "versionName": "1.0",
-   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.adbrowser-v1.apk",
-   "sha256": "992363ed47fee8fb7b92b23c4c0b5193f719214636b305705805451d3ef89573",
-   "size": 664486,
+   "notes": "إصلاح: التطبيق مبقى بيفتحش - كان بيشاور على كلاس غلط. وكمان سجل تشغيل واختبار 19 دورة في الإعدادات",
+   "versionCode": 2,
+   "versionName": "1.1",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.mohamed.adbrowser-v2.apk",
+   "sha256": "a02edd3a97af8dd0cfe4298bafd169307d1d67a3f25b61b3931a44058aad6f09",
+   "size": 672752,
    "cert": "18049e5d426c1ac792e45010ee4f245f7431e9922376cf31e319c66a2dc83f60"
   }
  ]
