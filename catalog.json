@@ -83,6 +83,18 @@
    "sha256": "a02edd3a97af8dd0cfe4298bafd169307d1d67a3f25b61b3931a44058aad6f09",
    "size": 672752,
    "cert": "18049e5d426c1ac792e45010ee4f245f7431e9922376cf31e319c66a2dc83f60"
+  },
+  {
+   "id": "com.instinct.aitool",
+   "name": "كل الذكاء",
+   "desc": "محادثة مع كل موديلات الذكاء الاصطناعي، توليد صور، ترجمة، كلام مسموع، تفريغ صوت، وبحث — بيشتغل من غير تسجيل، وبمفتاحك يفتح جيميناي وتشات جي بي تي وكلود وجروك",
+   "notes": "أول إصدار",
+   "versionCode": 1,
+   "versionName": "1.0",
+   "url": "https://raw.githubusercontent.com/ytprime2026iphone15-bit/apps/main/apps/com.instinct.aitool-v1.apk",
+   "sha256": "6093c01a384f29a144f3142f7817165ec6b750516eaf4c917e28f24a88b90dac",
+   "size": 49985,
+   "cert": "4f155c503c296543174ac4d76b43c86d05e495ac8e70cbf3a9f768bc5eced266"
   }
  ]
 }
